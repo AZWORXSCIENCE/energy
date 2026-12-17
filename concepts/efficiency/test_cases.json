@@ -1,0 +1,126 @@
+{
+  "concept_id": "energy.fundamentals.efficiency",
+  "version": "0.1.0",
+  "execution_status": "PASS in Python 3 verification harness (12/12 passed on identical code); NOT RUN on final extracted repository files on disk",
+  "tolerance_policy": "abs_tol=1e-12 and rel_tol=1e-12 for IEEE-754 algebraic ratios, Carnot bounds, and Pythagorean GUM uncertainty test; nonfinite inputs (NaN, +/-inf) and booleans are verified separately in Python because strict RFC 8259 JSON forbids NaN/Infinity tokens.",
+  "cases": [
+    {
+      "id": "EEFF_N01",
+      "category": "normal",
+      "function": "conversion_efficiency",
+      "input": { "useful_output_j": 1750.0, "energy_input_j": 5000.0 },
+      "expected": 0.35,
+      "analytical_reference": "eta = 1750 / 5000 = 0.35 exactly.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EEFF_N02",
+      "category": "normal",
+      "function": "efficiency_percent",
+      "input": { "useful_output_j": 1750.0, "energy_input_j": 5000.0 },
+      "expected": 35.0,
+      "analytical_reference": "100 * (1750 / 5000) = 35.0%.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EEFF_N03",
+      "category": "normal",
+      "function": "sequential_efficiency",
+      "input": { "stage_efficiencies": [0.4, 0.9, 0.8] },
+      "expected": 0.288,
+      "analytical_reference": "Series product: 0.40 * 0.90 * 0.80 = 0.288.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EEFF_N04",
+      "category": "normal",
+      "function": "carnot_efficiency",
+      "input": { "t_cold_k": 300.0, "t_hot_k": 600.0 },
+      "expected": 0.5,
+      "analytical_reference": "eta_C = 1 - 300 / 600 = 0.50 exactly.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EEFF_N05",
+      "category": "normal",
+      "function": "coefficient_of_performance",
+      "input": { "thermal_transfer_j": 1200.0, "work_input_j": 300.0, "mode": "heating" },
+      "expected": 4.0,
+      "analytical_reference": "COP_HP = Q_H / W_in = 1200 / 300 = 4.0 (with Q_C = 900 J absorbed from ambient).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EEFF_N06",
+      "category": "normal",
+      "function": "carnot_cop",
+      "input": { "t_cold_k": 273.15, "t_hot_k": 293.15, "mode": "heating" },
+      "expected": 14.6575,
+      "analytical_reference": "COP_HP,Carnot = 293.15 / (293.15 - 273.15) = 293.15 / 20.0 = 14.6575.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EEFF_N07",
+      "category": "normal",
+      "function": "energy_intensity",
+      "input": { "energy_j": 1800000.0, "output_activity": 600.0 },
+      "expected": 3000.0,
+      "analytical_reference": "I_E = 1,800,000 J / 600 units = 3000 J/unit.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EEFF_N08",
+      "category": "normal",
+      "function": "efficiency_uncertainty_gum",
+      "input": { "useful_output_j": 500.0, "u_useful_j": 15.0, "energy_input_j": 1000.0, "u_input_j": 40.0 },
+      "expected": {
+        "efficiency": 0.5,
+        "standard_uncertainty": 0.025,
+        "relative_uncertainty": 0.05
+      },
+      "analytical_reference": "3-4-5 Pythagorean triple: rel_u = sqrt(0.03^2 + 0.04^2) = 0.05; u(eta) = 0.5 * 0.05 = 0.025.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EEFF_B01",
+      "category": "boundary",
+      "function": "conversion_efficiency",
+      "input": { "useful_output_j": 0.0, "energy_input_j": 1000.0 },
+      "expected": 0.0,
+      "analytical_reference": "Zero useful output with positive input yields eta = 0.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EEFF_I01",
+      "category": "invalid",
+      "function": "conversion_efficiency",
+      "input": { "useful_output_j": 100.0, "energy_input_j": 0.0 },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Zero energy input makes efficiency ratio undefined."
+    },
+    {
+      "id": "EEFF_I02",
+      "category": "invalid",
+      "function": "conversion_efficiency",
+      "input": { "useful_output_j": 1100.0, "energy_input_j": 1000.0 },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Useful output exceeding input violates First Law for passive conversion efficiency."
+    },
+    {
+      "id": "EEFF_I03",
+      "category": "invalid",
+      "function": "carnot_efficiency",
+      "input": { "t_cold_k": 500.0, "t_hot_k": 400.0 },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Carnot heat engine requires strictly positive temperature difference T_C < T_H."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "mission": "08",
+  "repository": "energy",
+  "provenance": {
+    "input": "Founder-supplied Gemini research handoff; ChatGPT engineering integration only",
+    "archive": "AZWORXSCIENCE-Energy-Mission08.zip",
+    "archive_sha256": "05ba679969a53da9a7c24667de891796035d371421e0405599957592ab76864a",
+    "source_rights_review": "pending",
+    "scientific_human_review": "pending"
+  },
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "core_revision": "538f9dc36969837593076d0c4921b22f181a10e8",
+  "schema_version": "1.2.0",
+  "inventory": {
+    "energy-conversion": {
+      "id": "energy.fundamentals.energy-conversion",
+      "prerequisites": [
+        "physics.mechanics.energy-conservation",
+        "physics.measurement.si-units"
+      ]
+    },
+    "efficiency": {
+      "id": "energy.fundamentals.efficiency",
+      "prerequisites": [
+        "energy.fundamentals.energy-conversion",
+        "math.algebra.linear-equations"
+      ]
+    },
+    "solar-energy": {
+      "id": "energy.fundamentals.solar-energy",
+      "prerequisites": [
+        "energy.fundamentals.efficiency",
+        "earth-science.atmosphere.weather-climate"
+      ]
+    },
+    "wind-energy": {
+      "id": "energy.fundamentals.wind-energy",
+      "prerequisites": [
+        "energy.fundamentals.efficiency",
+        "earth-science.atmosphere.weather-climate"
+      ]
+    },
+    "energy-storage": {
+      "id": "energy.fundamentals.energy-storage",
+      "prerequisites": [
+        "energy.fundamentals.energy-conversion",
+        "physics.mechanics.energy-conservation"
+      ]
+    },
+    "sustainability": {
+      "id": "energy.fundamentals.sustainability",
+      "prerequisites": [
+        "energy.fundamentals.solar-energy",
+        "energy.fundamentals.wind-energy",
+        "energy.fundamentals.energy-storage"
+      ]
+    }
+  },
+  "handoff_sha256": {
+    "CONCEPT_DEPENDENCIES.json": "3a306d05135162091de3a16b488d95ee6c0ac14f617af340cb102b5ac905de01",
+    "MANIFEST.json": "53b9dec76c3b74788fd3032f9c81d1531ddc6ac8819c1cf6053c0b8e6bd4c0d8",
+    "REFERENCES.bib": "4f14ab73607bd3610cac50cdb16a5b2f543a78f28b906637baa1a38be5875c2e",
+    "RESEARCH_SUMMARY.md": "81a6c135d9d4142328cacaacb6071ac2bce6efa51d0496ac17ffd9f16e5e63eb",
+    "SOURCE_REGISTRY.json": "6ca1b557e8b63cb417f4920f9713e84039fd56bd51447c844125dd4fc45694e0",
+    "concepts/efficiency/concept.json": "77997ac1700713af4b31f5163b91b44e2dcf69575b906ee1dc22f51ce13f16e3",
+    "concepts/efficiency/derivation.md": "17db97e3d94cab6cbed4237a336673d0a24c0d819f3b9bc3a8c5a00450a7efd4",
+    "concepts/efficiency/evidence.md": "e8f85820fdbe8f83af3e2700a7599c4b5158bf7a22f3ffed9b5381f489315b83",
+    "concepts/efficiency/examples.py": "478fea77c0c2f8c7f9a2ffc53dd8593982336dbd43aa975eb2916893ce4f7248",
+    "concepts/efficiency/learn.id.md": "6630582ddc34966b18967c74ecb69d058075b83c6b062bc1645b00d4a3a6491e",
+    "concepts/efficiency/references.bib": "bb84c61920aae6fc675981d54a0d7af2e5c870473416fbf1c84899ba8059b047",
+    "concepts/efficiency/test_cases.json": "432e99bc0f175d8cab5ca68d5dbe73bd9dd0bf7692be2e86fb9ced1c1c3791b3",
+    "concepts/efficiency/theory.md": "2a903b7693f69d1d57cedef206ea5a7f753124e39e4faf0cfd562c25ac7a9744",
+    "concepts/energy-conversion/concept.json": "3a8b2dfaae0fec2e061360d72daff09e0be5d8e1ebe2cecc180f1abc496aac14",
+    "concepts/energy-conversion/derivation.md": "50e5c2486f9de303d88a219c64654dcf27acecbe28419c4b173b9b2f7324b23d",
+    "concepts/energy-conversion/evidence.md": "8bc64cfff951bb1e2a49cb33b65477215040c10e4aece7d1a4752455c474fc83",
+    "concepts/energy-conversion/examples.py": "b358dfd367152575cbc84335ba3ce886fe126f5ebacda1d8bbff133dd1bf7c4c",
+    "concepts/energy-conversion/learn.id.md": "0602f27f05bb203e4129d420025542f501e214869b3def0fe199800f8a1c41ee",
+    "concepts/energy-conversion/references.bib": "43f7d822749a18fae3d87f8e2f3ab673afef18988acf79b895dd38d5deef4fab",
+    "concepts/energy-conversion/test_cases.json": "14c1fb4f57e51366d015db9448293805790e25b728b241e2ec6fd07ca101fdd9",
+    "concepts/energy-conversion/theory.md": "2cb22f66c2341ebdb40a5bb759a54cf482a1b7bb7e42454512260965b435acd3",
+    "concepts/energy-storage/concept.json": "56e902cc14c2168e513280f15b0e8108321197b5518f98ed092c4fe540ad8015",
+    "concepts/energy-storage/derivation.md": "aa25f4c4576cd3b1fb0c24f2e63f029506a5fea0c658ab268811df10e5feecdf",
+    "concepts/energy-storage/evidence.md": "46d6e5e5f3e28768a1ce45988f39c53cc1de067b3bd736fa7c1aa13b45f4d635",
+    "concepts/energy-storage/examples.py": "31f8f2dd44bdcb5caec09b159700014da2c011bae319fab25d2066de6006efd2",
+    "concepts/energy-storage/learn.id.md": "ae9d562734a5a1b6a2d2e4e5300ef33dc21b2358a40daf62de5b7f2747b24f16",
+    "concepts/energy-storage/references.bib": "f0f04fec954255474161a8349660a80f36833437aba4d19a36b3eedec9869818",
+    "concepts/energy-storage/test_cases.json": "278f7eb3aef9f97b63aac8dbd3cae63f688a81846900014f5cfa79c72623395a",
+    "concepts/energy-storage/theory.md": "b36aa00d4e2c38fa87bebc4b4c69cef92e3f39db7baccb5b3c2555cade4180a0",
+    "concepts/solar-energy/concept.json": "fac2f450d2fc2d5c338b91c397eb884118eda956c66e9cdb69f5c6b2246e73fa",
+    "concepts/solar-energy/derivation.md": "aaada58fea71f8ec36a28067d5a9b16b246900d151be367d64ff579e4cccfca6",
+    "concepts/solar-energy/evidence.md": "a64697c519bb16c9841682a4d7c3902bc18b6becdd8ff6a3bd8714f5e5d475d0",
+    "concepts/solar-energy/examples.py": "8efaf78c5b4f19d08e942fd3f2fac915c65c1056e38b35a204538395624b13c6",
+    "concepts/solar-energy/learn.id.md": "8fe887b21eef0e2abee794380c941dfea08ebbf0c6ac7c32f51b6b4b6bbf6ffd",
+    "concepts/solar-energy/references.bib": "4b23b42168bf87e437c70c35ee6b7c6a02e151f3d21b4598a9ddecc8aca0e89c",
+    "concepts/solar-energy/test_cases.json": "374e9623b7ec40f2d048eba7785d48afcdf083090f2f9faf0b7def0b86ad013c",
+    "concepts/solar-energy/theory.md": "94fe410f3432bacdf2185ce05afa0f82744d983ebb9a17f466ec7d973f2d0960",
+    "concepts/sustainability/concept.json": "3224873d0f320dc2ce4bfa5f264c339af8285f1afb2baab6215bd0afc2be55fc",
+    "concepts/sustainability/derivation.md": "7c58763346b10f7968c4bc79c4b501b12d43a1d38d3c4dc075e65da15d36c531",
+    "concepts/sustainability/evidence.md": "627ded34ae2b63001c67fff7bc40518ea8399918b39fd1833b7c41515fae715b",
+    "concepts/sustainability/examples.py": "a7d80a89aba6009f49ac93e41c5d95aa9e9005bbe8d6154fa5766ca082078a38",
+    "concepts/sustainability/learn.id.md": "a386d5cf69aedcba06a43bcf2766a12a4059953f2b4b4cd2bc29b9f59c4f2d32",
+    "concepts/sustainability/references.bib": "77f9b9acb458101bfd0d939f9f278bbcf7cdf809465a5edcc8541ec935d51e8e",
+    "concepts/sustainability/test_cases.json": "947a81b175d2a429496579d8320576a8bc6e3a4f223aef5f9ece84078f661efb",
+    "concepts/sustainability/theory.md": "ef041f58993b2289419c7ddef283b4ff60fdc07fb3a83b544f1d020d50275d77",
+    "concepts/wind-energy/concept.json": "71803b57090156b1c425d61a7a1e5eb155ac6d653dc971409e9a82511fe3642f",
+    "concepts/wind-energy/derivation.md": "3141cb50e2140c3813aa9820b3798ddb267d822cb756caf374ec24938f959e92",
+    "concepts/wind-energy/evidence.md": "73403ee763d58a68bac07c36348f4164f91472c4023336fe910fee064e599ada",
+    "concepts/wind-energy/examples.py": "22e13103a1029e40873c44ca6c78ad07a477b2bb629780bd292274850383689d",
+    "concepts/wind-energy/learn.id.md": "2cb72e7b94218cd67dd58059008fe209337a3930adb6b953982a9acfc7ba3836",
+    "concepts/wind-energy/references.bib": "3016cbc8bea52b5c0ca6c91eaca22e1a6ff925b5e44d7952329971fc5b52c087",
+    "concepts/wind-energy/test_cases.json": "b7ed697d6815ed8f2327c5528b077b7d6565a34f2b27799ff93b4be64534523c",
+    "concepts/wind-energy/theory.md": "aa51096774fb6e4d25cdc65b1270d463adacb174427b37169e5cd76aff385a3d"
+  },
+  "expected_test_cases": 72,
+  "local_environment": {
+    "python": "3.12.16"
+  },
+  "verified_scope": "ZIP integrity, UTF-8, strict JSON, official Core validator, manifest case execution, bibliography key parity, canonical ID and prerequisite matches. Not validation of external publications or scientific truth. Original Gemini handoff files preserved. CI separately records actual rerun outcomes."
+}

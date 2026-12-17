@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.2.0",
+  "id": "energy.fundamentals.sustainability",
+  "title": "Energy Sustainability",
+  "domain": "energy",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "energy.fundamentals.solar-energy",
+    "energy.fundamentals.wind-energy",
+    "energy.fundamentals.energy-storage"
+  ],
+  "learning_objectives": [
+    "Define energy sustainability within the sustainable development framework and contrast renewable versus nonrenewable resources.",
+    "Explain greenhouse gas radiative forcing, CO2-equivalent aggregation via Global Warming Potential (GWP-100), and sensitivity to IPCC metric updates.",
+    "Distinguish operational emissions from cradle-to-grave life-cycle emissions using ISO 14040/14044 functional units and system boundaries.",
+    "Compute generation-weighted average emissions intensity, life-cycle emissions per kWh, and conceptual Energy Payback Time (EPBT) on transparent hypothetical datasets.",
+    "Evaluate multi-dimensional trade-offs across carbon intensity, critical mineral demand, land occupation, water consumption, circular economy principles, and assessment uncertainty."
+  ],
+  "assumptions": [
+    "Comparative environmental assessments normalize heterogeneous systems to an identical functional unit (e.g., 1 kWh delivered electricity) and equivalent cradle-to-grave system boundaries.",
+    "CO2-equivalent aggregation depends explicitly on the chosen time horizon (e.g., GWP-100) and IPCC metric vintage (2021 original vs. October 2025 IPCC AR6 WGI errata).",
+    "Weighted-average grid emissions intensity assumes linear attribution of generation-weighted lifecycle factors across an explicitly bounded electricity mix.",
+    "Conceptual Energy Payback Time assumes embodied energy and annual net energy output are evaluated on an identical primary- or final-energy accounting basis.",
+    "All classroom calculations use explicitly labeled hypothetical datasets and do not represent universal regional benchmarks or policy endorsements."
+  ],
+  "equations": [
+    {
+      "latex": "m_{\\text{CO}_2\\text{e}} = \\sum_i m_i \\cdot \\text{GWP}_i",
+      "symbols": [
+        { "symbol": "m_{\\text{CO}_2\\text{e}}", "meaning": "Aggregated carbon dioxide equivalent mass", "unit": "kg" },
+        { "symbol": "m_i", "meaning": "Emitted mass of greenhouse gas species i", "unit": "kg" },
+        { "symbol": "\\text{GWP}_i", "meaning": "Dimensionless Global Warming Potential of species i over a stated time horizon", "unit": "1" }
+      ]
+    },
+    {
+      "latex": "\\text{EF}_{\\text{LC}} = \\frac{E_{\\text{up}} + E_{\\text{op}} + E_{\\text{down}}}{E_{\\text{life}}}",
+      "symbols": [
+        { "symbol": "\\text{EF}_{\\text{LC}}", "meaning": "Life-cycle GHG emissions intensity per functional unit", "unit": "g/kWh" },
+        { "symbol": "E_{\\text{up}}", "meaning": "Upstream manufacturing, extraction, and construction GHG emissions", "unit": "g" },
+        { "symbol": "E_{\\text{op}}", "meaning": "Operational combustion and non-combustion GHG emissions", "unit": "g" },
+        { "symbol": "E_{\\text{down}}", "meaning": "Downstream decommissioning, disposal, or recycling GHG emissions", "unit": "g" },
+        { "symbol": "E_{\\text{life}}", "meaning": "Total lifetime electricity delivered", "unit": "kWh" }
+      ]
+    },
+    {
+      "latex": "\\overline{\\text{EF}} = \\frac{\\sum_j E_j \\cdot \\text{EF}_j}{\\sum_j E_j}",
+      "symbols": [
+        { "symbol": "\\overline{\\text{EF}}", "meaning": "Generation-weighted average emissions intensity", "unit": "g/kWh" },
+        { "symbol": "E_j", "meaning": "Electricity delivered by technology j", "unit": "kWh" },
+        { "symbol": "\\text{EF}_j", "meaning": "Emissions intensity of technology j", "unit": "g/kWh" }
+      ]
+    },
+    {
+      "latex": "\\text{EPBT} = \\frac{E_{\\text{embodied}}}{E_{\\text{annual,net}}}",
+      "symbols": [
+        { "symbol": "\\text{EPBT}", "meaning": "Conceptual Energy Payback Time", "unit": "yr" },
+        { "symbol": "E_{\\text{embodied}}", "meaning": "Cumulative life-cycle embodied energy input", "unit": "MJ" },
+        { "symbol": "E_{\\text{annual,net}}", "meaning": "Annual net useful energy delivered on consistent energy basis", "unit": "MJ/yr" }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026si",
+    "clarke2022ipccar6wg3",
+    "denholm2021nrelstorage",
+    "forster2021ipccar6wg1",
+    "heath2012lcaharm",
+    "iea2021criticalminerals",
+    "iea2024batteries",
+    "iea2025efficiency",
+    "ipcc2025ar6errata",
+    "iso2006lca14040",
+    "iso2006lca14044",
+    "jcgm2008gum",
+    "nrel2021lcaharmonization",
+    "schlomer2014ipccar5",
+    "unece2021lca",
+    "wced1987brundtland"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Draft-active L0 research artifact; independent human scientific review and formal rights clearance are pending.",
+      "Empirical LCA ranges (NREL 2021, UNECE 2021, IPCC AR5/AR6) are sensitive to geography, background grid mix, lifetime assumptions, and methane leakage rates.",
+      "Scientific environmental comparisons presented here do not constitute policy prescriptions, regulatory compliance audits, or commercial endorsements."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

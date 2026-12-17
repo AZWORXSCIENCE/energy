@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.2.0",
+  "id": "energy.fundamentals.energy-conversion",
+  "title": "Energy Conversion",
+  "domain": "energy",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "physics.mechanics.energy-conservation",
+    "physics.measurement.si-units"
+  ],
+  "learning_objectives": [
+    "Define energy as a conserved physical state quantity and distinguish mechanical, internal, chemical, electrical, and radiant energy forms.",
+    "Distinguish energy from power and perform exact conversions between joules (J), SI multiples, watts (W), and kilowatt-hours (kWh).",
+    "Formulate closed-system and steady-state energy balances using explicit system boundaries, heat transfer, and work transfer.",
+    "Differentiate primary energy resources, secondary energy commodities, and energy carriers in conceptual energy-transfer pathways.",
+    "Explain why total energy is strictly conserved during conversion even as its capacity to perform useful work degrades through dissipation."
+  ],
+  "assumptions": [
+    "Non-relativistic classical mechanics and macroscopic equilibrium thermodynamics apply.",
+    "System boundaries are explicitly defined and impermeable to mass for closed-system First Law balances.",
+    "Constant or time-averaged power is assumed when applying the algebraic relation E = P * Delta t.",
+    "Passive steady-state converters exhibit zero net change in internal stored energy (Delta E_sys = 0) over the accounting period.",
+    "Coherent SI units are used by default; kilowatt-hour (kWh) is treated as an exact non-SI energy unit equal to 3.6e6 J."
+  ],
+  "equations": [
+    {
+      "latex": "E = P \\Delta t",
+      "symbols": [
+        { "symbol": "E", "meaning": "Transferred or converted energy", "unit": "J" },
+        { "symbol": "P", "meaning": "Constant or average power (rate of energy transfer)", "unit": "W" },
+        { "symbol": "\\Delta t", "meaning": "Elapsed time interval", "unit": "s" }
+      ]
+    },
+    {
+      "latex": "E_{\\text{in}} = E_{\\text{useful}} + E_{\\text{loss}} + \\Delta E_{\\text{sys}}",
+      "symbols": [
+        { "symbol": "E_{\\text{in}}", "meaning": "Total energy entering the system boundary", "unit": "J" },
+        { "symbol": "E_{\\text{useful}}", "meaning": "Desired useful energy output leaving the system", "unit": "J" },
+        { "symbol": "E_{\\text{loss}}", "meaning": "Unrecovered dissipated energy leaving the system", "unit": "J" },
+        { "symbol": "\\Delta E_{\\text{sys}}", "meaning": "Net change in energy stored within the system", "unit": "J" }
+      ]
+    },
+    {
+      "latex": "\\Delta U = Q - W",
+      "symbols": [
+        { "symbol": "\\Delta U", "meaning": "Change in internal energy of a stationary closed system", "unit": "J" },
+        { "symbol": "Q", "meaning": "Net heat transferred into the system", "unit": "J" },
+        { "symbol": "W", "meaning": "Net work performed by the system on its surroundings", "unit": "J" }
+      ]
+    },
+    {
+      "latex": "E_k = \\frac{1}{2} m v^2",
+      "symbols": [
+        { "symbol": "E_k", "meaning": "Translational kinetic energy", "unit": "J" },
+        { "symbol": "m", "meaning": "Mass of the moving body", "unit": "kg" },
+        { "symbol": "v", "meaning": "Speed of the moving body", "unit": "m/s" }
+      ]
+    },
+    {
+      "latex": "E_p = m g h",
+      "symbols": [
+        { "symbol": "E_p", "meaning": "Near-surface gravitational potential energy", "unit": "J" },
+        { "symbol": "m", "meaning": "Mass of the object", "unit": "kg" },
+        { "symbol": "g", "meaning": "Local gravitational acceleration (standard value 9.80665)", "unit": "m/s^2" },
+        { "symbol": "h", "meaning": "Vertical elevation relative to a chosen datum", "unit": "m" }
+      ]
+    },
+    {
+      "latex": "1\\,\\text{kWh} = 3.6 \\times 10^6\\,\\text{J}",
+      "symbols": [
+        { "symbol": "\\text{kWh}", "meaning": "Kilowatt-hour (non-SI energy unit)", "unit": "kWh" },
+        { "symbol": "\\text{J}", "meaning": "Joule (coherent SI derived unit of energy)", "unit": "J" }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026si",
+    "iea2004manual",
+    "jaffe2018physics",
+    "moebs2016up1",
+    "moebs2016up2",
+    "moran2018thermo",
+    "newell2019nist330",
+    "thompson2008nist811"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Draft-active L0 educational knowledge package; independent human scientific review and formal third-party rights clearance are pending.",
+      "Idealized energy-accounting examples exclude equipment construction, live electrical installation, and hazardous fuel-handling procedures.",
+      "Steady-state algebraic balances omit transient thermodynamic, fluid-dynamic, and electromagnetic field effects."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}
