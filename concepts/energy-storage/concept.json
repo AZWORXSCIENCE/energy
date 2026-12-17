@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.2.0",
+  "id": "energy.fundamentals.energy-storage",
+  "title": "Energy Storage",
+  "domain": "energy",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "energy.fundamentals.energy-conversion",
+    "physics.mechanics.energy-conservation"
+  ],
+  "learning_objectives": [
+    "Explain energy storage as a time-shifting process bridging temporal mismatches between energy availability and demand.",
+    "Distinguish energy storage capacity (J or kWh), rated power capacity (W or kW), nominal discharge duration (s or h), and state of charge (SoC).",
+    "Formulate a bounded discrete-time storage energy-accounting balance incorporating charging efficiency, discharging efficiency, and self-discharge.",
+    "Verify strict energy conservation across multi-step charge/discharge cycles including upper-capacity curtailment and lower-capacity limits.",
+    "Compare electrochemical, gravitational, thermal, and mechanical storage categories on physical mechanisms, duration roles, and material considerations."
+  ],
+  "assumptions": [
+    "Energy storage is modeled as an abstract bounded scalar state E_t in [0, E_cap] over discrete time steps.",
+    "Charging efficiency eta_chg in (0, 1], discharging efficiency eta_dis in (0, 1], and fractional self-discharge delta in [0, 1) are treated as constant effective parameters.",
+    "In each discrete step, fractional standby self-discharge is applied prior to bounded charge or discharge transfer.",
+    "Simultaneous charging and discharging do not occur within the same discrete accounting step.",
+    "The abstract accounting model is strictly educational and does not represent electrochemical cell dynamics or a physical battery management system (BMS)."
+  ],
+  "equations": [
+    {
+      "latex": "t_{\\text{dur}} = \\frac{E_{\\text{cap}}}{P_{\\text{rated}}}",
+      "symbols": [
+        { "symbol": "t_{\\text{dur}}", "meaning": "Nominal storage discharge duration at rated power", "unit": "s" },
+        { "symbol": "E_{\\text{cap}}", "meaning": "Usable energy storage capacity", "unit": "J" },
+        { "symbol": "P_{\\text{rated}}", "meaning": "Maximum rated discharge power capacity", "unit": "W" }
+      ]
+    },
+    {
+      "latex": "\\eta_{\\text{RT}} = \\eta_{\\text{chg}} \\eta_{\\text{dis}}",
+      "symbols": [
+        { "symbol": "\\eta_{\\text{RT}}", "meaning": "Ideal zero-standby round-trip efficiency", "unit": "1" },
+        { "symbol": "\\eta_{\\text{chg}}", "meaning": "Dimensionless charging conversion efficiency", "unit": "1" },
+        { "symbol": "\\eta_{\\text{dis}}", "meaning": "Dimensionless discharging conversion efficiency", "unit": "1" }
+      ]
+    },
+    {
+      "latex": "\\text{SoC}_t = \\frac{E_t}{E_{\\text{cap}}}",
+      "symbols": [
+        { "symbol": "\\text{SoC}_t", "meaning": "Dimensionless abstract state of charge at step t", "unit": "1" },
+        { "symbol": "E_t", "meaning": "Stored energy state at step t", "unit": "J" },
+        { "symbol": "E_{\\text{cap}}", "meaning": "Maximum energy storage capacity", "unit": "J" }
+      ]
+    },
+    {
+      "latex": "E_{t+1} = (1 - \\delta) E_t + \\eta_{\\text{chg}} E_{\\text{chg},t} - \\frac{E_{\\text{dis},t}}{\\eta_{\\text{dis}}}, \\qquad 0 \\le E_{t+1} \\le E_{\\text{cap}}",
+      "symbols": [
+        { "symbol": "E_{t+1}", "meaning": "Stored energy state at step t+1", "unit": "J" },
+        { "symbol": "\\delta", "meaning": "Fractional self-discharge per time step", "unit": "1" },
+        { "symbol": "E_{\\text{chg},t}", "meaning": "Accepted charging energy input from outside boundary at step t", "unit": "J" },
+        { "symbol": "E_{\\text{dis},t}", "meaning": "Delivered discharging energy output across boundary at step t", "unit": "J" }
+      ]
+    },
+    {
+      "latex": "E_0 + \\sum_t E_{\\text{chg},t} = E_T + \\sum_t E_{\\text{dis},t} + E_{\\text{losses,total}}",
+      "symbols": [
+        { "symbol": "E_0", "meaning": "Initial stored energy", "unit": "J" },
+        { "symbol": "E_T", "meaning": "Final stored energy after T steps", "unit": "J" },
+        { "symbol": "E_{\\text{losses,total}}", "meaning": "Cumulative self-discharge, charging, and discharging losses", "unit": "J" }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026si",
+    "chen2009storage",
+    "denholm2021nrelstorage",
+    "dunn2011gridstorage",
+    "iea2021criticalminerals",
+    "iea2024batteries",
+    "irena2017storage",
+    "jaffe2018physics",
+    "luo2015storage",
+    "moebs2016up1",
+    "nrel2021lcaharmonization"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Draft-active L0 research artifact; independent human scientific review and formal rights clearance are pending.",
+      "Abstract scalar energy-accounting model cannot serve as a physical battery management system (BMS), thermal-runaway model, or inverter controller.",
+      "Excludes battery assembly, cell wiring, charging protocols, hazardous chemical handling, compressed-gas pressure-vessel construction, and live electrical instructions."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

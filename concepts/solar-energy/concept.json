@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.2.0",
+  "id": "energy.fundamentals.solar-energy",
+  "title": "Solar Energy",
+  "domain": "energy",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "energy.fundamentals.efficiency",
+    "earth-science.atmosphere.weather-climate"
+  ],
+  "learning_objectives": [
+    "Explain the Sun as a radiant energy source and describe atmospheric attenuation into direct and diffuse solar components.",
+    "Distinguish solar irradiance (power density, W/m^2) from solar irradiation (accumulated radiant energy per area, J/m^2 or Wh/m^2).",
+    "Integrate discrete synthetic irradiance observations over time and calculate idealized solar energy output for a stated collector area and efficiency.",
+    "Contrast conceptual photovoltaic semiconductor conversion and solar thermal collection, including linearized PV temperature sensitivity.",
+    "Define capacity factor as a descriptive statistical ratio distinct from instantaneous power, nameplate capacity, and conversion efficiency."
+  ],
+  "assumptions": [
+    "Earth-surface solar radiation consists of shortwave electromagnetic radiation attenuated by atmospheric absorption, scattering, and clouds.",
+    "Global Horizontal Irradiance satisfies GHI = DNI * cos(theta_z) + DHI for solar zenith angles 0 <= theta_z <= 90 degrees.",
+    "Discrete trapezoidal quadrature approximates continuous time integration of irradiance over finite sampling intervals.",
+    "Idealized output energy E_out = eta * A * H assumes uniform collector irradiance and effective constant efficiency over the integration interval.",
+    "Linearized PV temperature efficiency holds only within moderate operating temperatures where 0 <= eta(T_c) <= 1."
+  ],
+  "equations": [
+    {
+      "latex": "\\text{GHI} = \\text{DNI} \\cos\\theta_z + \\text{DHI}",
+      "symbols": [
+        { "symbol": "\\text{GHI}", "meaning": "Global horizontal irradiance", "unit": "W/m^2" },
+        { "symbol": "\\text{DNI}", "meaning": "Direct normal irradiance", "unit": "W/m^2" },
+        { "symbol": "\\theta_z", "meaning": "Solar zenith angle measured from vertical", "unit": "rad" },
+        { "symbol": "\\text{DHI}", "meaning": "Diffuse horizontal irradiance", "unit": "W/m^2" }
+      ]
+    },
+    {
+      "latex": "H = \\int_{t_1}^{t_2} G(t)\\,dt",
+      "symbols": [
+        { "symbol": "H", "meaning": "Solar irradiation (radiant exposure per unit area)", "unit": "J/m^2" },
+        { "symbol": "G(t)", "meaning": "Instantaneous solar irradiance on the receiving plane", "unit": "W/m^2" },
+        { "symbol": "t", "meaning": "Time", "unit": "s" }
+      ]
+    },
+    {
+      "latex": "E_{\\text{out}} = \\eta A H",
+      "symbols": [
+        { "symbol": "E_{\\text{out}}", "meaning": "Idealized converted solar energy output", "unit": "J" },
+        { "symbol": "\\eta", "meaning": "Effective dimensionless conversion efficiency", "unit": "1" },
+        { "symbol": "A", "meaning": "Active collector aperture area", "unit": "m^2" },
+        { "symbol": "H", "meaning": "Incident solar irradiation over the accounting interval", "unit": "J/m^2" }
+      ]
+    },
+    {
+      "latex": "\\eta(T_c) = \\eta_{\\text{ref}} \\left[1 - \\beta (T_c - T_{\\text{ref}})\\right]",
+      "symbols": [
+        { "symbol": "\\eta(T_c)", "meaning": "Temperature-adjusted PV conversion efficiency", "unit": "1" },
+        { "symbol": "\\eta_{\\text{ref}}", "meaning": "Reference efficiency at standard test cell temperature", "unit": "1" },
+        { "symbol": "\\beta", "meaning": "Linear temperature coefficient of efficiency", "unit": "1/K" },
+        { "symbol": "T_c", "meaning": "Operating PV cell temperature", "unit": "K" },
+        { "symbol": "T_{\\text{ref}}", "meaning": "Reference cell temperature (typically 298.15 K / 25 degC)", "unit": "K" }
+      ]
+    },
+    {
+      "latex": "\\text{CF} = \\frac{E_{\\text{actual}}}{P_{\\text{rated}} \\Delta t}",
+      "symbols": [
+        { "symbol": "\\text{CF}", "meaning": "Dimensionless capacity factor over period Delta t", "unit": "1" },
+        { "symbol": "E_{\\text{actual}}", "meaning": "Actual electrical energy generated over Delta t", "unit": "J" },
+        { "symbol": "P_{\\text{rated}}", "meaning": "Nameplate rated power capacity", "unit": "W" },
+        { "symbol": "\\Delta t", "meaning": "Total elapsed accounting period", "unit": "s" }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026si",
+    "duffie2020solar",
+    "eia2026capacity",
+    "jaffe2018physics",
+    "kopp2011tsi",
+    "sengupta2024nrelsolar",
+    "shockley1961detailed",
+    "skoplaki2009pvtemp",
+    "thompson2008nist811",
+    "unece2021lca",
+    "wallace2006atmosphere"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Draft-active L0 research artifact; independent human scientific review and formal rights clearance are pending.",
+      "Short synthetic irradiance profiles illustrate numerical integration only and cannot forecast actual site electricity generation.",
+      "Excludes electrical wiring, panel installation, inverter sizing, structural roof calculations, and grid interconnection procedures."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

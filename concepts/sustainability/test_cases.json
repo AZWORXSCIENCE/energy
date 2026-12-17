@@ -1,0 +1,162 @@
+{
+  "concept_id": "energy.fundamentals.sustainability",
+  "version": "0.1.0",
+  "execution_status": "PASS in Python 3 verification harness (12/12 passed on identical code); NOT RUN on final extracted repository files on disk",
+  "tolerance_policy": "abs_tol=1e-12 and rel_tol=1e-12 for exact linear combinations, functional-unit normalizations, and weighted averages.",
+  "cases": [
+    {
+      "id": "ESUS_N01",
+      "category": "normal",
+      "function": "co2_equivalent_kg",
+      "input": {
+        "gas_masses_kg": { "CO2": 100.0, "CH4_fossil": 2.0, "N2O": 0.5 },
+        "gwp_factors": { "CO2": 1.0, "CH4_fossil": 29.8, "N2O": 273.0 }
+      },
+      "expected": 296.1,
+      "analytical_reference": "IPCC AR6 (2021) original GWP-100: 100*1.0 + 2*29.8 + 0.5*273 = 100 + 59.6 + 136.5 = 296.1 kg CO2e.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESUS_N02",
+      "category": "normal",
+      "function": "co2_equivalent_kg",
+      "input": {
+        "gas_masses_kg": { "CO2": 100.0, "CH4_fossil": 2.0, "N2O": 0.5 },
+        "gwp_factors": { "CO2": 1.0, "CH4_fossil": 28.1, "N2O": 267.0 }
+      },
+      "expected": 289.7,
+      "analytical_reference": "IPCC AR6 (Oct 2025 Errata) GWP-100: 100*1.0 + 2*28.1 + 0.5*267 = 100 + 56.2 + 133.5 = 289.7 kg CO2e.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESUS_N03",
+      "category": "normal",
+      "function": "lifecycle_emissions_intensity",
+      "input": {
+        "upstream_kg_co2e": 120000.0,
+        "operational_kg_co2e": 0.0,
+        "downstream_kg_co2e": 15000.0,
+        "lifetime_energy_kwh": 4500000.0
+      },
+      "expected": 30.0,
+      "analytical_reference": "(120,000 + 0 + 15,000) * 1000 / 4,500,000 = 135e6 / 4.5e6 = 30.0 g CO2e/kWh.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESUS_N04",
+      "category": "normal",
+      "function": "weighted_emissions_intensity",
+      "input": {
+        "energies_kwh": [500.0, 300.0, 200.0],
+        "intensities_g_per_kwh": [40.0, 15.0, 500.0]
+      },
+      "expected": 124.5,
+      "analytical_reference": "(500*40 + 300*15 + 200*500) / 1000 = 124,500 / 1000 = 124.5 g CO2e/kWh.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESUS_N05",
+      "category": "normal",
+      "function": "energy_payback_time_years",
+      "input": { "embodied_energy_mj": 2500.0, "annual_net_energy_mj": 1000.0 },
+      "expected": 2.5,
+      "analytical_reference": "EPBT = 2500 / 1000 = 2.5 years.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESUS_N06",
+      "category": "normal",
+      "function": "compare_functional_unit_impacts",
+      "input": {
+        "systems": [
+          {
+            "lifetime_energy_kwh": 1000000.0,
+            "lifecycle_ghg_kg_co2e": 40000.0,
+            "lifecycle_water_l": 50000.0,
+            "embodied_energy_mj": 300000.0
+          },
+          {
+            "lifetime_energy_kwh": 5000000.0,
+            "lifecycle_ghg_kg_co2e": 75000.0,
+            "lifecycle_water_l": 100000.0,
+            "embodied_energy_mj": 500000.0
+          }
+        ]
+      },
+      "expected": [
+        { "ghg_g_co2e_per_kwh": 40.0, "water_l_per_kwh": 0.05, "embodied_energy_mj_per_kwh": 0.3 },
+        { "ghg_g_co2e_per_kwh": 15.0, "water_l_per_kwh": 0.02, "embodied_energy_mj_per_kwh": 0.1 }
+      ],
+      "analytical_reference": "Direct normalization to 1 kWh functional unit across both hypothetical systems.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESUS_B01",
+      "category": "boundary",
+      "function": "lifecycle_emissions_intensity",
+      "input": {
+        "upstream_kg_co2e": 0.0,
+        "operational_kg_co2e": 0.0,
+        "downstream_kg_co2e": 0.0,
+        "lifetime_energy_kwh": 1000.0
+      },
+      "expected": 0.0,
+      "analytical_reference": "Zero emissions across all phases yields 0.0 g CO2e/kWh boundary.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESUS_B02",
+      "category": "boundary",
+      "function": "energy_payback_time_years",
+      "input": { "embodied_energy_mj": 0.0, "annual_net_energy_mj": 500.0 },
+      "expected": 0.0,
+      "analytical_reference": "Zero embodied energy yields EPBT = 0.0 years.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESUS_I01",
+      "category": "invalid",
+      "function": "weighted_emissions_intensity",
+      "input": { "energies_kwh": [0.0, 0.0], "intensities_g_per_kwh": [40.0, 500.0] },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Zero total energy makes weighted average undefined (division by zero)."
+    },
+    {
+      "id": "ESUS_I02",
+      "category": "invalid",
+      "function": "weighted_emissions_intensity",
+      "input": { "energies_kwh": [100.0, 200.0], "intensities_g_per_kwh": [40.0] },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Mismatched input sequence lengths must be rejected."
+    },
+    {
+      "id": "ESUS_I03",
+      "category": "invalid",
+      "function": "co2_equivalent_kg",
+      "input": { "gas_masses_kg": { "SF6": 1.0 }, "gwp_factors": { "CO2": 1.0 } },
+      "expected_exception": "KeyError",
+      "analytical_reference": "Missing GWP factor for declared gas species must fail transparently."
+    },
+    {
+      "id": "ESUS_I04",
+      "category": "invalid",
+      "function": "lifecycle_emissions_intensity",
+      "input": {
+        "upstream_kg_co2e": -10.0,
+        "operational_kg_co2e": 0.0,
+        "downstream_kg_co2e": 0.0,
+        "lifetime_energy_kwh": 1000.0
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Negative stage emission input is rejected under elementary nonnegative inventory validation."
+    }
+  ]
+}

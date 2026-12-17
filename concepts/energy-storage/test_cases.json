@@ -1,0 +1,207 @@
+{
+  "concept_id": "energy.fundamentals.energy-storage",
+  "version": "0.1.0",
+  "execution_status": "PASS in Python 3 verification harness (12/12 passed on identical code); NOT RUN on final extracted repository files on disk",
+  "tolerance_policy": "rel_tol=1e-12 with abs_tol=1e-12 (ratios/durations), 1e-11 (multi-step storage balances), and 1e-9 (large gigajoule potential).",
+  "cases": [
+    {
+      "id": "ESTO_N01",
+      "category": "normal",
+      "function": "storage_duration_s",
+      "input": { "energy_capacity_j": 36000000000.0, "rated_power_w": 2500000.0 },
+      "expected": 14400.0,
+      "analytical_reference": "36 GJ (10 MWh) / 2.5 MW = 14,400 s (4.0 h).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESTO_N02",
+      "category": "normal",
+      "function": "round_trip_efficiency",
+      "input": { "charge_efficiency": 0.9, "discharge_efficiency": 0.9 },
+      "expected": 0.81,
+      "analytical_reference": "eta_RT = 0.90 * 0.90 = 0.81.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESTO_N03",
+      "category": "normal",
+      "function": "state_of_charge",
+      "input": { "stored_energy_j": 750.0, "energy_capacity_j": 1000.0 },
+      "expected": 0.75,
+      "analytical_reference": "SoC = 750 / 1000 = 0.75.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESTO_N04",
+      "category": "normal",
+      "function": "gravitational_potential_storage",
+      "input": { "mass_kg": 1000000.0, "head_m": 100.0 },
+      "expected": 980665000.0,
+      "analytical_reference": "1e6 kg * 9.80665 m/s^2 * 100 m = 980,665,000 J.",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESTO_N05",
+      "category": "conservation",
+      "function": "simulate_abstract_storage",
+      "input": {
+        "initial_energy_j": 0.0,
+        "capacity_j": 1000.0,
+        "charge_efficiency": 0.9,
+        "discharge_efficiency": 0.8,
+        "self_discharge_rate": 0.0,
+        "step_commands_j": [1000.0, -720.0]
+      },
+      "expected": {
+        "final_energy_j": 0.0,
+        "final_soc": 0.0,
+        "state_history_j": [0.0, 900.0, 0.0],
+        "total_charge_in_j": 1000.0,
+        "total_discharge_out_j": 720.0,
+        "total_self_discharge_loss_j": 0.0,
+        "total_charge_loss_j": 100.0,
+        "total_discharge_loss_j": 180.0,
+        "total_losses_j": 280.0,
+        "total_curtailed_charge_j": 0.0,
+        "total_unserved_discharge_j": 0.0,
+        "conservation_residual_j": 0.0
+      },
+      "analytical_reference": "Full cycle: 1000 J in -> 900 J stored (100 J loss) -> 720 J out (180 J loss); eta_RT = 0.72, residual = 0 J.",
+      "abs_tol": 1e-11,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESTO_N06",
+      "category": "conservation",
+      "function": "simulate_abstract_storage",
+      "input": {
+        "initial_energy_j": 200.0,
+        "capacity_j": 1000.0,
+        "charge_efficiency": 0.8,
+        "discharge_efficiency": 0.8,
+        "self_discharge_rate": 0.1,
+        "step_commands_j": [500.0, -400.0]
+      },
+      "expected": {
+        "final_energy_j": 22.0,
+        "final_soc": 0.022,
+        "state_history_j": [200.0, 580.0, 22.0],
+        "total_charge_in_j": 500.0,
+        "total_discharge_out_j": 400.0,
+        "total_self_discharge_loss_j": 78.0,
+        "total_charge_loss_j": 100.0,
+        "total_discharge_loss_j": 100.0,
+        "total_losses_j": 278.0,
+        "total_curtailed_charge_j": 0.0,
+        "total_unserved_discharge_j": 0.0,
+        "conservation_residual_j": 0.0
+      },
+      "analytical_reference": "Step 1: 200->180+400=580 (self 20, chg 100); Step 2: 580->522-500=22 (self 58, dis 100); 200+500 = 22+400+278 = 700 J.",
+      "abs_tol": 1e-11,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESTO_B01",
+      "category": "boundary",
+      "function": "simulate_abstract_storage",
+      "input": {
+        "initial_energy_j": 800.0,
+        "capacity_j": 1000.0,
+        "charge_efficiency": 0.8,
+        "discharge_efficiency": 0.8,
+        "self_discharge_rate": 0.0,
+        "step_commands_j": [500.0]
+      },
+      "expected": {
+        "final_energy_j": 1000.0,
+        "final_soc": 1.0,
+        "state_history_j": [800.0, 1000.0],
+        "total_charge_in_j": 250.0,
+        "total_discharge_out_j": 0.0,
+        "total_self_discharge_loss_j": 0.0,
+        "total_charge_loss_j": 50.0,
+        "total_discharge_loss_j": 0.0,
+        "total_losses_j": 50.0,
+        "total_curtailed_charge_j": 250.0,
+        "total_unserved_discharge_j": 0.0,
+        "conservation_residual_j": 0.0
+      },
+      "analytical_reference": "Upper capacity clamping: headroom 200 J accepts 200/0.8=250 J in (50 J loss) and curtails 250 J.",
+      "abs_tol": 1e-11,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESTO_B02",
+      "category": "boundary",
+      "function": "simulate_abstract_storage",
+      "input": {
+        "initial_energy_j": 100.0,
+        "capacity_j": 1000.0,
+        "charge_efficiency": 0.9,
+        "discharge_efficiency": 0.8,
+        "self_discharge_rate": 0.0,
+        "step_commands_j": [-200.0]
+      },
+      "expected": {
+        "final_energy_j": 0.0,
+        "final_soc": 0.0,
+        "state_history_j": [100.0, 0.0],
+        "total_charge_in_j": 0.0,
+        "total_discharge_out_j": 80.0,
+        "total_self_discharge_loss_j": 0.0,
+        "total_charge_loss_j": 0.0,
+        "total_discharge_loss_j": 20.0,
+        "total_losses_j": 20.0,
+        "total_curtailed_charge_j": 0.0,
+        "total_unserved_discharge_j": 120.0,
+        "conservation_residual_j": 0.0
+      },
+      "analytical_reference": "Lower depletion clamping: 100 J stored delivers at most 0.8*100=80 J (20 J loss), leaving 120 J unserved.",
+      "abs_tol": 1e-11,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESTO_I01",
+      "category": "invalid",
+      "function": "round_trip_efficiency",
+      "input": { "charge_efficiency": 0.0, "discharge_efficiency": 0.9 },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Zero charging efficiency prevents storing energy and is invalid in (0, 1]."
+    },
+    {
+      "id": "ESTO_I02",
+      "category": "invalid",
+      "function": "state_of_charge",
+      "input": { "stored_energy_j": 1200.0, "energy_capacity_j": 1000.0 },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Stored energy cannot exceed capacity (SoC > 1 invalid)."
+    },
+    {
+      "id": "ESTO_I03",
+      "category": "invalid",
+      "function": "simulate_abstract_storage",
+      "input": {
+        "initial_energy_j": 100.0,
+        "capacity_j": 1000.0,
+        "charge_efficiency": 0.9,
+        "discharge_efficiency": 0.9,
+        "self_discharge_rate": 1.0,
+        "step_commands_j": [0.0]
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Self-discharge rate delta = 1.0 violates [0, 1) storage retention domain."
+    },
+    {
+      "id": "ESTO_I04",
+      "category": "invalid",
+      "function": "storage_duration_s",
+      "input": { "energy_capacity_j": 1000.0, "rated_power_w": 0.0 },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Zero rated power makes nominal discharge duration undefined."
+    }
+  ]
+}

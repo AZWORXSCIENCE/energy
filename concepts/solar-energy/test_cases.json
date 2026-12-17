@@ -1,0 +1,123 @@
+{
+  "concept_id": "energy.fundamentals.solar-energy",
+  "version": "0.1.0",
+  "execution_status": "PASS in Python 3 verification harness (12/12 passed on identical code); NOT RUN on final extracted repository files on disk",
+  "tolerance_policy": "rel_tol=1e-12 with abs_tol scaled to 1e-12 (dimensionless), 1e-11 (trigonometric W/m^2), and 1e-9 (multi-megajoule integrals).",
+  "cases": [
+    {
+      "id": "ESOL_N01",
+      "category": "normal",
+      "function": "global_horizontal_irradiance",
+      "input": { "dni_w_m2": 800.0, "zenith_deg": 60.0, "dhi_w_m2": 150.0 },
+      "expected": 550.0,
+      "analytical_reference": "cos(60 deg) = 0.5 exactly; GHI = 800 * 0.5 + 150 = 550.0 W/m^2.",
+      "abs_tol": 1e-11,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESOL_N02",
+      "category": "normal",
+      "function": "integrate_irradiance_trapezoid",
+      "input": {
+        "times_s": [0.0, 3600.0, 7200.0, 10800.0, 14400.0, 18000.0],
+        "irradiance_w_m2": [0.0, 300.0, 600.0, 800.0, 600.0, 200.0]
+      },
+      "expected": 8640000.0,
+      "analytical_reference": "Hand trapezoidal sum: 3600 * (150 + 450 + 700 + 700 + 400) = 3600 * 2400 = 8,640,000 J/m^2.",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESOL_N03",
+      "category": "normal",
+      "function": "idealized_solar_output_energy",
+      "input": { "irradiation_j_m2": 8640000.0, "area_m2": 10.0, "efficiency": 0.2 },
+      "expected": 17280000.0,
+      "analytical_reference": "E_out = 0.20 * 10.0 * 8,640,000 = 17,280,000 J (4.80 kWh).",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESOL_N04",
+      "category": "normal",
+      "function": "temperature_adjusted_pv_efficiency",
+      "input": { "eta_ref": 0.2, "beta_per_c": 0.004, "cell_temp_c": 45.0, "ref_temp_c": 25.0 },
+      "expected": 0.184,
+      "analytical_reference": "0.20 * (1 - 0.004 * 20) = 0.20 * 0.92 = 0.184.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESOL_N05",
+      "category": "normal",
+      "function": "capacity_factor",
+      "input": { "energy_generated_j": 17280000.0, "rated_power_w": 1000.0, "period_s": 86400.0 },
+      "expected": 0.2,
+      "analytical_reference": "CF = 17,280,000 / (1000 * 86,400) = 17.28e6 / 86.4e6 = 0.20 exactly.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESOL_B01",
+      "category": "boundary",
+      "function": "global_horizontal_irradiance",
+      "input": { "dni_w_m2": 500.0, "zenith_deg": 90.0, "dhi_w_m2": 40.0 },
+      "expected": 40.0,
+      "analytical_reference": "At horizon (theta_z = 90 deg), cos(90 deg) = 0 so GHI equals DHI = 40.0 W/m^2.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESOL_B02",
+      "category": "boundary",
+      "function": "integrate_irradiance_trapezoid",
+      "input": { "times_s": [0.0, 3600.0], "irradiance_w_m2": [0.0, 0.0] },
+      "expected": 0.0,
+      "analytical_reference": "Zero nighttime irradiance integrates identically to 0.0 J/m^2.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESOL_B03",
+      "category": "boundary",
+      "function": "temperature_adjusted_pv_efficiency",
+      "input": { "eta_ref": 0.2, "beta_per_c": 0.004, "cell_temp_c": 25.0, "ref_temp_c": 25.0 },
+      "expected": 0.2,
+      "analytical_reference": "At T_c = T_ref, temperature deviation is zero so eta equals eta_ref = 0.20.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ESOL_I01",
+      "category": "invalid",
+      "function": "global_horizontal_irradiance",
+      "input": { "dni_w_m2": 800.0, "zenith_deg": 95.0, "dhi_w_m2": 100.0 },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Solar zenith angle > 90 deg corresponds to Sun below horizon."
+    },
+    {
+      "id": "ESOL_I02",
+      "category": "invalid",
+      "function": "integrate_irradiance_trapezoid",
+      "input": { "times_s": [0.0, 3600.0, 3600.0], "irradiance_w_m2": [100.0, 200.0, 300.0] },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Non-strictly-increasing timestamps violate quadrature domain requirements."
+    },
+    {
+      "id": "ESOL_I03",
+      "category": "invalid",
+      "function": "capacity_factor",
+      "input": { "energy_generated_j": 100000.0, "rated_power_w": 10.0, "period_s": 3600.0 },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Generated energy 100 kJ exceeds rated maximum 36 kJ (CF > 1 invalid)."
+    },
+    {
+      "id": "ESOL_I04",
+      "category": "invalid",
+      "function": "idealized_solar_output_energy",
+      "input": { "irradiation_j_m2": 1000.0, "area_m2": 2.0, "efficiency": 1.05 },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Conversion efficiency > 1 violates energy conservation."
+    }
+  ]
+}

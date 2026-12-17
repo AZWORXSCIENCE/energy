@@ -1,0 +1,132 @@
+{
+  "concept_id": "energy.fundamentals.energy-conversion",
+  "version": "0.1.0",
+  "execution_status": "PASS in Python 3 verification harness (12/12 passed on identical code); NOT RUN on final extracted repository files on disk",
+  "tolerance_policy": "abs_tol=1e-12 and rel_tol=1e-12 for IEEE-754 double-precision exact algebraic identities and SI unit conversions; nonfinite floats (NaN, +/-inf) and booleans are verified separately in Python because strict RFC 8259 JSON forbids NaN/Infinity tokens.",
+  "cases": [
+    {
+      "id": "ECONV_N01",
+      "category": "normal",
+      "function": "convert_energy",
+      "input": { "value": 1.0, "from_unit": "kWh", "to_unit": "J" },
+      "expected": 3600000.0,
+      "analytical_reference": "Exact SI identity: 1 kWh = 1000 W * 3600 s = 3,600,000 J (NIST SP 811 App. B.8).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ECONV_N02",
+      "category": "normal",
+      "function": "convert_energy",
+      "input": { "value": 10.8, "from_unit": "MJ", "to_unit": "kWh" },
+      "expected": 3.0,
+      "analytical_reference": "10.8e6 J / 3.6e6 J/kWh = 3.0 kWh exactly.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ECONV_N03",
+      "category": "normal",
+      "function": "energy_from_power",
+      "input": { "power_w": 1500.0, "duration_s": 7200.0 },
+      "expected": 10800000.0,
+      "analytical_reference": "E = P * dt = 1500 W * 7200 s = 10,800,000 J.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ECONV_N04",
+      "category": "normal",
+      "function": "average_power",
+      "input": { "energy_j": 10800000.0, "duration_s": 7200.0 },
+      "expected": 1500.0,
+      "analytical_reference": "Inverse identity P_avg = E / dt = 10,800,000 J / 7200 s = 1500 W.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ECONV_N05",
+      "category": "normal",
+      "function": "kinetic_energy",
+      "input": { "mass_kg": 2.0, "speed_m_s": 10.0 },
+      "expected": 100.0,
+      "analytical_reference": "E_k = 0.5 * 2.0 kg * (10.0 m/s)^2 = 100.0 J.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ECONV_N06",
+      "category": "normal",
+      "function": "gravitational_potential_energy",
+      "input": { "mass_kg": 10.0, "height_m": 5.0 },
+      "expected": 490.3325,
+      "analytical_reference": "E_p = 10.0 kg * 9.80665 m/s^2 * 5.0 m = 490.3325 J.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ECONV_N07",
+      "category": "conservation",
+      "function": "steady_energy_balance",
+      "input": { "energy_in_j": 5000.0, "useful_output_j": 1750.0 },
+      "expected": {
+        "energy_in_j": 5000.0,
+        "useful_output_j": 1750.0,
+        "dissipated_loss_j": 3250.0,
+        "conservation_residual_j": 0.0
+      },
+      "analytical_reference": "First Law steady-state balance: E_loss = 5000 - 1750 = 3250 J; residual = 0 J.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ECONV_N08",
+      "category": "normal",
+      "function": "closed_system_internal_energy_change",
+      "input": { "heat_in_j": 1200.0, "work_by_system_j": 450.0 },
+      "expected": 750.0,
+      "analytical_reference": "Closed-system First Law: Delta U = Q - W = 1200 - 450 = 750 J.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ECONV_B01",
+      "category": "boundary",
+      "function": "steady_energy_balance",
+      "input": { "energy_in_j": 0.0, "useful_output_j": 0.0 },
+      "expected": {
+        "energy_in_j": 0.0,
+        "useful_output_j": 0.0,
+        "dissipated_loss_j": 0.0,
+        "conservation_residual_j": 0.0
+      },
+      "analytical_reference": "Zero-energy boundary condition yields zero loss and zero conservation residual.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ECONV_I01",
+      "category": "invalid",
+      "function": "steady_energy_balance",
+      "input": { "energy_in_j": 1000.0, "useful_output_j": 1200.0 },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Violates conservation of energy in a passive steady-state converter (E_useful > E_in)."
+    },
+    {
+      "id": "ECONV_I02",
+      "category": "invalid",
+      "function": "average_power",
+      "input": { "energy_j": 500.0, "duration_s": 0.0 },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Division by zero time interval is undefined for average power."
+    },
+    {
+      "id": "ECONV_I03",
+      "category": "invalid",
+      "function": "convert_energy",
+      "input": { "value": 10.0, "from_unit": "BTU", "to_unit": "J" },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Unsupported non-SI unit string must be rejected explicitly."
+    }
+  ]
+}

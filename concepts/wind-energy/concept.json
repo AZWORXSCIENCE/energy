@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.2.0",
+  "id": "energy.fundamentals.wind-energy",
+  "title": "Wind Energy",
+  "domain": "energy",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "energy.fundamentals.efficiency",
+    "earth-science.atmosphere.weather-climate"
+  ],
+  "learning_objectives": [
+    "Explain how uneven solar heating creates atmospheric pressure gradients that drive wind as moving air carrying kinetic energy.",
+    "Derive wind power density and idealized available wind power, verifying linear air-density scaling and cubic wind-speed dependence.",
+    "Derive the Betz-Joukowsky limit (16/27) from one-dimensional ideal actuator-disk momentum theory and state its underlying assumptions.",
+    "Demonstrate mathematically via Jensen's inequality why averaging wind speed before cubing underestimates true mean wind power.",
+    "Interpret two-parameter Weibull wind-speed distributions, conceptual capacity factor, and environmental trade-offs of wind energy."
+  ],
+  "assumptions": [
+    "Air is treated as a steady, incompressible, inviscid continuum with uniform upstream speed and density rho across the swept area A.",
+    "The Betz-Joukowsky limit applies strictly to an idealized, bare, uniformly loaded actuator disk in unconstrained 1D axial flow (0 <= a <= 0.5).",
+    "Cubic wind-speed scaling describes available kinetic energy flux in the free stream, not a real turbine power curve above rated speed or below cut-in.",
+    "Discrete wind observations are sampled over equal time intervals when computing sample Energy Pattern Factor K_e = mean(v^3) / (mean v)^3.",
+    "Weibull shape parameter k > 0 and scale parameter c > 0 describe introductory wind-speed frequency distributions."
+  ],
+  "equations": [
+    {
+      "latex": "\\frac{P_{\\text{avail}}}{A} = \\frac{1}{2} \\rho v^3",
+      "symbols": [
+        { "symbol": "P_{\\text{avail}}/A", "meaning": "Idealized wind power density (kinetic energy flux)", "unit": "W/m^2" },
+        { "symbol": "\\rho", "meaning": "Air mass density", "unit": "kg/m^3" },
+        { "symbol": "v", "meaning": "Undisturbed upstream wind speed", "unit": "m/s" }
+      ]
+    },
+    {
+      "latex": "P_{\\text{avail}} = \\frac{1}{2} \\rho A v^3",
+      "symbols": [
+        { "symbol": "P_{\\text{avail}}", "meaning": "Available kinetic power crossing swept area A", "unit": "W" },
+        { "symbol": "\\rho", "meaning": "Air mass density", "unit": "kg/m^3" },
+        { "symbol": "A", "meaning": "Swept cross-sectional area perpendicular to flow", "unit": "m^2" },
+        { "symbol": "v", "meaning": "Undisturbed upstream wind speed", "unit": "m/s" }
+      ]
+    },
+    {
+      "latex": "C_P(a) = 4 a (1 - a)^2, \\qquad C_{P,\\max} = \\frac{16}{27} \\approx 0.5926",
+      "symbols": [
+        { "symbol": "C_P", "meaning": "Dimensionless aerodynamic power coefficient", "unit": "1" },
+        { "symbol": "a", "meaning": "Dimensionless axial induction factor in [0, 0.5]", "unit": "1" },
+        { "symbol": "C_{P,\\max}", "meaning": "Ideal Betz-Joukowsky theoretical upper limit", "unit": "1" }
+      ]
+    },
+    {
+      "latex": "K_e = \\frac{\\langle v^3 \\rangle}{\\langle v \\rangle^3} \\ge 1",
+      "symbols": [
+        { "symbol": "K_e", "meaning": "Dimensionless Energy Pattern Factor quantifying cubic averaging bias", "unit": "1" },
+        { "symbol": "\\langle v^3 \\rangle", "meaning": "Time average of cubed wind speed", "unit": "m^3/s^3" },
+        { "symbol": "\\langle v \\rangle", "meaning": "Time average of wind speed", "unit": "m/s" }
+      ]
+    },
+    {
+      "latex": "f(v; k, c) = \\frac{k}{c} \\left(\\frac{v}{c}\\right)^{k-1} \\exp\\!\\left[-\\left(\\frac{v}{c}\\right)^k\\right]",
+      "symbols": [
+        { "symbol": "f(v; k, c)", "meaning": "Weibull wind-speed probability density function", "unit": "s/m" },
+        { "symbol": "v", "meaning": "Wind speed (v >= 0)", "unit": "m/s" },
+        { "symbol": "k", "meaning": "Dimensionless Weibull shape parameter", "unit": "1" },
+        { "symbol": "c", "meaning": "Weibull scale parameter", "unit": "m/s" }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026si",
+    "duffie2020solar",
+    "eia2026capacity",
+    "jaffe2018physics",
+    "justus1978weibull",
+    "manwell2009wind",
+    "moebs2016up1",
+    "okulov2012betz",
+    "unece2021lca",
+    "wallace2006atmosphere"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Draft-active L0 research artifact; independent human scientific review and formal rights clearance are pending.",
+      "Idealized 1D actuator-disk and cubic-flux models omit rotor wakes, turbulence, wind shear, air-density variations, and real turbine power-curve cut-in/rated/cut-out limits.",
+      "Excludes turbine blade geometry design, structural sizing, siting, installation instructions, and operational control algorithms."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

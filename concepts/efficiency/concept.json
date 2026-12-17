@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.2.0",
+  "id": "energy.fundamentals.efficiency",
+  "title": "Energy Efficiency",
+  "domain": "energy",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "energy.fundamentals.energy-conversion",
+    "math.algebra.linear-equations"
+  ],
+  "learning_objectives": [
+    "Define energy conversion efficiency as a dimensionless ratio and percentage bounded by conservation and thermodynamic laws.",
+    "Derive combined sequential conversion efficiency for non-branching series pathways and identify boundary conditions under which multiplication fails.",
+    "Explain the reversible Carnot heat-engine efficiency limit and distinguish efficiency from Coefficient of Performance (COP).",
+    "Demonstrate why a heat pump or refrigerator COP greater than one satisfies energy conservation without violating the First Law.",
+    "Distinguish technical energy efficiency, macroeconomic energy intensity, behavioral conservation, and conceptual rebound effects.",
+    "Propagate uncorrelated measurement uncertainties in efficiency ratios using the GUM first-order method."
+  ],
+  "assumptions": [
+    "Energy inputs and useful outputs are measured across identical, explicitly defined system boundaries over matching time intervals.",
+    "For passive energy conversion efficiency, useful output cannot exceed total energy input (0 <= eta <= 1).",
+    "Sequential efficiency multiplication holds only for strictly series, non-branching pathways without recycling or auxiliary side inputs.",
+    "Carnot bounds apply to idealized reversible cycles operating between two constant-temperature thermal reservoirs expressed in kelvin (0 < T_C < T_H).",
+    "Uncertainty propagation assumes small, uncorrelated standard uncertainties in useful output and energy input."
+  ],
+  "equations": [
+    {
+      "latex": "\\eta = \\frac{E_{\\text{useful}}}{E_{\\text{in}}}",
+      "symbols": [
+        { "symbol": "\\eta", "meaning": "Dimensionless energy conversion efficiency", "unit": "1" },
+        { "symbol": "E_{\\text{useful}}", "meaning": "Useful energy output", "unit": "J" },
+        { "symbol": "E_{\\text{in}}", "meaning": "Total energy input", "unit": "J" }
+      ]
+    },
+    {
+      "latex": "\\eta_{\\text{total}} = \\prod_{i=1}^{n} \\eta_i",
+      "symbols": [
+        { "symbol": "\\eta_{\\text{total}}", "meaning": "Combined efficiency of a non-branching series chain", "unit": "1" },
+        { "symbol": "\\eta_i", "meaning": "Dimensionless efficiency of conversion stage i", "unit": "1" }
+      ]
+    },
+    {
+      "latex": "\\eta_{\\text{Carnot}} = 1 - \\frac{T_C}{T_H}",
+      "symbols": [
+        { "symbol": "\\eta_{\\text{Carnot}}", "meaning": "Maximum reversible heat-engine thermal efficiency", "unit": "1" },
+        { "symbol": "T_C", "meaning": "Absolute temperature of the cold thermal reservoir", "unit": "K" },
+        { "symbol": "T_H", "meaning": "Absolute temperature of the hot thermal reservoir", "unit": "K" }
+      ]
+    },
+    {
+      "latex": "\\text{COP}_{\\text{HP}} = \\frac{Q_H}{W_{\\text{in}}}, \\qquad \\text{COP}_{R} = \\frac{Q_C}{W_{\\text{in}}}",
+      "symbols": [
+        { "symbol": "\\text{COP}_{\\text{HP}}", "meaning": "Heating Coefficient of Performance of a heat pump", "unit": "1" },
+        { "symbol": "\\text{COP}_{R}", "meaning": "Cooling Coefficient of Performance of a refrigerator", "unit": "1" },
+        { "symbol": "Q_H", "meaning": "Thermal energy delivered to the warm reservoir", "unit": "J" },
+        { "symbol": "Q_C", "meaning": "Thermal energy extracted from the cold reservoir", "unit": "J" },
+        { "symbol": "W_{\\text{in}}", "meaning": "External work input driving the cycle", "unit": "J" }
+      ]
+    },
+    {
+      "latex": "I_E = \\frac{E}{Y}",
+      "symbols": [
+        { "symbol": "I_E", "meaning": "Energy intensity (energy per unit physical or economic output)", "unit": "J/unit" },
+        { "symbol": "E", "meaning": "Total energy supplied or consumed", "unit": "J" },
+        { "symbol": "Y", "meaning": "Aggregate physical service or economic output", "unit": "unit" }
+      ]
+    },
+    {
+      "latex": "\\frac{u(\\eta)}{\\eta} = \\sqrt{\\left(\\frac{u(E_{\\text{useful}})}{E_{\\text{useful}}}\\right)^2 + \\left(\\frac{u(E_{\\text{in}})}{E_{\\text{in}}}\\right)^2}",
+      "symbols": [
+        { "symbol": "u(\\eta)", "meaning": "Combined standard uncertainty of efficiency", "unit": "1" },
+        { "symbol": "u(E_{\\text{useful}})", "meaning": "Standard uncertainty of useful energy output", "unit": "J" },
+        { "symbol": "u(E_{\\text{in}})", "meaning": "Standard uncertainty of energy input", "unit": "J" }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026si",
+    "gillingham2016rebound",
+    "iea2004manual",
+    "iea2025efficiency",
+    "jaffe2018physics",
+    "jcgm2008gum",
+    "moebs2016up2",
+    "moran2018thermo",
+    "sorrell2009rebound",
+    "thompson2008nist811"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Draft-active L0 research package; independent human scientific review and formal rights clearance are pending.",
+      "Classroom equations are not intended for HVAC equipment selection, industrial auditing, or building-code certification.",
+      "Empirical rebound and macroeconomic intensity statistics depend on regional economic structure, prices, and policy design."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}
